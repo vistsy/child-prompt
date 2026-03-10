@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>儿童识字小报生成器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎨 儿童识字小报生成器</h1>
+      <p class="subtitle">为5-9岁儿童生成精美的识字学习小报</p>
+    </header>
+
+    <div class="main-content">
+      <!-- 输入区域 -->
+      <div class="input-section">
+        <h2>创建小报</h2>
+
+        <div class="form-group">
+          <label for="apiKey">API Key *</label>
+          <input type="password" id="apiKey" placeholder="输入你的 Banana API Key">
+          <small>从 <a href="https://kie.ai/api-key" target="_blank" rel="noopener">kie.ai/api-key</a> 获取</small>
+        </div>
+
+        <div class="form-group">
+          <label for="sceneInput">场景/主题 *</label>
+          <input type="text" id="sceneInput" list="sceneSuggestions" placeholder="例如：超市、医院、公园、学校...">
+          <datalist id="sceneSuggestions">
+            <option value="超市">
+            <option value="医院">
+            <option value="公园">
+            <option value="学校">
+            <option value="动物园">
+            <option value="交通">
+            <option value="家庭">
+            <option value="餐厅">
+            <option value="图书馆">
+            <option value="水果店">
+          </datalist>
+          <small>输入任意场景名称，或从建议中选择</small>
+        </div>
+
+        <div class="form-group">
+          <label for="titleInput">小报标题 *</label>
+          <input type="text" id="titleInput" placeholder="例如：《走进超市》">
+        </div>
+
+        <div class="form-group">
+          <label for="aspectRatio">图片比例</label>
+          <select id="aspectRatio">
+            <option value="3:4" selected>3:4 (竖版A4接近)</option>
+            <option value="1:1">1:1 (正方形)</option>
+            <option value="9:16">9:16 (手机壁纸)</option>
+            <option value="4:3">4:3 (横版)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="resolution">分辨率</label>
+          <select id="resolution">
+            <option value="2K" selected>2K (推荐)</option>
+            <option value="1K">1K (快速)</option>
+            <option value="4K">4K (高清)</option>
+          </select>
+        </div>
+
+        <button id="generateBtn" class="btn-primary">🚀 开始生成</button>
+      </div>
+
+      <!-- 结果区域 -->
+      <div class="result-section" id="resultSection" style="display:none">
+        <h2>生成结果</h2>
+        <div class="status" id="status"></div>
+        <div class="progress-bar" id="progressBar" style="display:none">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="preview" id="preview"></div>
+        <div class="action-buttons" id="actionButtons" style="display:none">
+          <button id="downloadBtn" class="btn-secondary">⬇️ 下载图片</button>
+          <button id="newGenerateBtn" class="btn-tertiary">🔄 重新生成</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>使用 Nano Banana Pro API 生成 | 数据本地存储，安全可靠</p>
+    </footer>
+  </div>
+
+  <script src="lib/prompt-builder.js"></script>
+  <script src="lib/api-client.js"></script>
+  <script src="data/vocabulary.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
